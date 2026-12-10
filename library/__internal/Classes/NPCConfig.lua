@@ -307,6 +307,12 @@
 ---@field vulnerableharmtypes table?
 ---**Behaviour:**
 ---
+---> If true, climbing players will stop climbing after the stomping on the NPC.
+---
+---Default: true
+---@field falloffvineonstomp boolean?
+---**Behaviour:**
+---
 ---> Applies the movement logic of held items like Mushroom Blocks and SMW Keys.
 ---
 ---**Springs (Red) [IDs 455, 456, 457, 458]:**
@@ -2852,8 +2858,16 @@
 ---
 ---> ID of the sound effect played when bonked.
 ---
+---**Bony Beetle and Dry Bones (bone-throwing) [IDs 296, 415]:**
+---
+---> ID of the sound effect played when bonked (see the SFX List for which sound corresponds to each ID). (integer)
+---
+---**Boomerang [ID 615]:**
+---
+---> If true, boomerangs play the extended sound 'boomerang.ogg' whenever they're thrown. (boolean)
+---
 ---Default: /
----@field playsound number?
+---@field playsound integer|boolean?
 ---**Flying Dry Bones [IDs 388, 417]:**
 ---
 ---> Ticks of recovery after being bonked for the first time.
@@ -4900,6 +4914,24 @@
 ---
 ---Default: /
 ---@field dieswhenthrown boolean?
+---**Bony Beetle [ID 296]:**
+---
+---> If true, the player will not bounce off bony beetles when they have their spikes out.
+---
+---Default: false
+---@field cantstompwhenspiked boolean?
+---** Monty Mole [ID 309]:**
+---
+---> The minimum speed applied whenever a monty mole jumps.
+---
+---Default: 2
+---@field minhopspeed number?
+---** Monty Mole [ID 309]:**
+---
+---> The maximum speed applied whenever a monty mole jumps.
+---
+---Default: 4
+---@field maxhopspeed number?
 local NPCConfig = {}
 
 ---@param propertyName string

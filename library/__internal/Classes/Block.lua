@@ -223,8 +223,57 @@ Block.SLOPE_LR_CEIL_MAP = {}
 ---@type table<integer, BlockClassification>
 Block.classifications = {}
 
----@class Block : CollisionObject, LuaHelperClass
+--- @class Block : CollisionObject, LuaHelperClass
+--- @field isValid boolean 
+--- @field idx integer The Block's index in the internal list of Blocks. (Read-only)
+--- @field id integer The Block's ID.
+--- @field data table The Block's Data Table.
+--- @field x number The Block's x coordinate.
+--- @field y number The Block's y coordinate.
+--- @field width number The Block's width.
+--- @field height number The Block's height.
+--- @field speedX number The Block's horizontal speed. Note that the block's actual position is only updated if it is on a moving layer. If it isn't, it'll make things on top of it move while not moving itself, like a conveyer belt.
+--- @field speedY number The Block's vertical speed. Note that the block's actual position is only updated if it is on a moving layer. If it isn't, it'll make things on top of it move while not moving itself, like a conveyer belt.
+--- @field right number The right edge of the block, based on its X position and width.
+--- @field bottom number The bottom edge of the block, based on its Y position and height.
+--- @field centerX number The horizontal center of the block, based on its X position and width.
+--- @field centreX number The horizontal center of the block, based on its X position and width.
+--- @field centerY number The vertical center of the block, based on its Y position and height.
+--- @field centreY number The vertical center of the block, based on its Y position and height.
+--- @field contentID integer ID of the NPC contained. 0 is the default (no contained NPC). Values from 1-99 are the corresponding number of coins. Contained NPCs start at 1001 (subtract 1000 for true ID).
+--- @field layerObj Layer The layer of the Block.
+--- @field layerName VBStr|string The name of the Block's layer.
+--- @field isHidden boolean Whether or not the Block is currently visible.
+--- @field invisible boolean Whether or not the Block is currently visible.
+--- @field slippery boolean Whether or not the Block is slippery.
+--- @field layerSpeedX number The layer speed currently affecting the block. (Read-only)
+--- @field layerSpeedY number The layer speed currently affecting the block. (Read-only)
+--- @field extraSpeedX number Extra horizontal speed field that gets merged with layer speed into the speed field during internal execution.
+--- @field extraSpeedY number Extra vertical speed field that gets merged with layer speed into the speed field during internal execution.
+--- @field lightSource Light The Light Source attached to the Block.
+--- @field collisionGroup VBStr|string The collision group this block belongs to.
+--- @field collisionGroupIndex number The numerical index of the collision group this block belongs to. Used internally to make collision checks faster. (Read-only)
 local Block = {}
+
+---@param ... unknown
+---@return ...
+function Block.countSizable(...) end
+
+---@param ... unknown
+---@return ...
+function Block.makeDefaultSettings(...) end
+
+---@param ... unknown
+---@return ...
+function Block.getColliding(...) end
+
+---@param ... unknown
+---@return ...
+function Block.registerEvent(...) end
+
+---@param ... unknown
+---@return ...
+function Block.count(...) end
 
 --- Returns a value of the Block struct at a specific memory address-offset.
 --- @param offset integer|BlockMemoryOffset The memory address-offset.
@@ -264,6 +313,26 @@ function Block:hit(fromUpSide, hittingPlayer, hitCount) end
 --- @param hitCount number The number of times the block is hit.
 function Block:hitWithoutPlayer(fromUpSide, hitCount) end
 
+---@param ... unknown
+---@return ...
+function Block.iterateSizeable(...) end
+
+---@param ... unknown
+---@return ...
+function Block.iterateSizable(...) end
+
+---@param ... unknown
+---@return ...
+function Block.countSizeable(...) end
+
+---@param ... unknown
+---@return ...
+function Block.collide(...) end
+
+---@param ... unknown
+---@return ...
+function Block._SetVanillaSizableRenderFlag(...) end
+
 --- Bumps the block. May optionally be bumped from the top. A strong bump causes the block to be bumped twice as strongly.
 --- @param fromUpSide boolean Whether the block is bumped from the top.
 --- @param strong boolean Whether the bump is strong.
@@ -296,74 +365,45 @@ function Block:memdump(lowerBound, upperBound) end
 --- @param upperBound number The upper bound of the memory addresses.
 function Block:memlog(lowerBound, upperBound) end
 
----@type boolean
-Block.isValid = false
+--- A vector representing the center of the block.
+--- 
+--- **Warning**: Changing this value requires direct assignment.
+---@type Vector2
+Block.center = vector(0,0)
 
----@type integer
-Block.idx = 0
+--- A vector representing the center of the block.
+--- 
+--- **Warning**: Changing this value requires direct assignment.
+---@type Vector2
+Block.centre = vector(0,0)
 
----@type number
-Block.id = 0
+--- A vector representing the bottom center of the block.
+--- 
+--- **Warning**: Changing this value requires direct assignment.
+---@type Vector2
+Block.bottomCenter = vector(0,0)
 
----@type table
-Block.data = {}
+--- A vector representing the bottom center of the block.
+--- 
+--- **Warning**: Changing this value requires direct assignment.
+---@type Vector2
+Block.bottomCentre = vector(0,0)
 
----@type number
-Block.x = 0
+Block.__type = "Block"
 
----@type number
-Block.y = 0
+--- Checks whether the block collides with an object collide with eachother.
+---
+--- Syntactic sugar for Misc.canCollideWith(self, other) 
+--- @param other Block|NPC|Player The object to check.
+--- @return boolean canCollide True if the block can collide with the object, false otherwise.
+function Block:canCollideWith(other) end
 
----@type number
-Block.width = 0
-
----@type number
-Block.height = 0
-
----@type number
-Block.speedX = 0
-
----@type number
-Block.speedY = 0
-
----@type number
-Block.contentID = 0
-
----@type Layer
-Block.layerObj = nil
-
----@type VBStr|string
-Block.layerName = nil
-
----@type boolean
-Block.isHidden = false
-
----@type boolean
-Block.invisible = false
-
----@type boolean
-Block.slippery = false
-
----@type number
-Block.layerSpeedX = 0
-
----@type number
-Block.layerSpeedY = 0
-
----@type number
-Block.extraSpeedX = 0
-
----@type number
-Block.extraSpeedY = 0
-
----@type Light
-Block.lightSource = nil
-
----@type VBStr|string
-Block.collisionGroup = nil
-
----@type number
-Block.collisionGroupIndex = 0
+--- Checks whether the block collides with objects in a given collision group.
+---
+--- Syntactic sugar for Misc.collidesWithGroup(self, group)
+--- @param collisionGroup string The collision group to check against.
+--- @return boolean canCollide True if the block can collide with the group, false otherwise.
+function Block:collidesWithGroup(collisionGroup) end
 
 ---@alias BlockMemoryOffset
 --- | `0x00` # Toggles block slipperiness. Use field slippery.
@@ -397,7 +437,7 @@ Block.collisionGroupIndex = 0
 --- | `0x66` # Index of the NPC this block belongs to in the NPC array.
 
 --- Configuration class for customizing block behavior and appearance in-game.
----@class BlockConfig : LightConfig
+--- @class BlockConfig : LightConfig
 --- @field frames number Number of frames of the block animation. For blocks, frames are defined to be a fixed 32 pixels tall. Default: 1
 --- @field framespeed number The amount of ticks it takes for the block animation frame to change. Lower numbers = faster animation. Default: 8
 --- @field width number The width of the block. Default: Inferred from sprite

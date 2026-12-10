@@ -294,7 +294,7 @@ NPC.config = {}
 ---@type table<integer, boolean>
 NPC.spinjumpSafe = {}
 
----@class NPC : CollisionObject, LuaHelperClass
+---@class NPC : CollisionObject
 --- @field isValid boolean Validates that the NPC object exists. (Read-only)
 --- @field idx integer The NPC's index in the internal list of NPCs. (Read-only)
 --- @field id integer The NPC's ID.
@@ -314,6 +314,12 @@ NPC.spinjumpSafe = {}
 --- @field spawnSpeedX number The NPC's horizontal speed when spawning.
 --- @field spawnSpeedY number The NPC's vertical speed when spawning.
 --- @field spawnDirection number The NPC's facing direction when spawning.
+--- @field right number The right edge of the NPC, based on its X position and width.
+--- @field bottom number The bottom edge of the NPC, based on its Y position and height.
+--- @field centerX number The horizontal center of the NPC, based on its X position and width.
+--- @field centreX number The horizontal center of the NPC, based on its X position and width.
+--- @field centerY number The vertical center of the NPC, based on its Y position and height.
+--- @field centreY number The vertical center of the NPC, based on its Y position and height.
 --- @field layerObj Layer The layer of the NPC.
 --- @field layerName VBStr|string The name of the NPC's layer.
 --- @field attachedLayerObj Layer The attached layer of the NPC.
@@ -365,6 +371,47 @@ NPC.spinjumpSafe = {}
 --- @field lightSource Light The Light Source attached to the NPC.
 --- @field _weightContainers WeightContainer[] A list of all weights attached to the NPC.
 local NPC = {}
+
+
+--- A vector representing the center of the NPC.
+--- 
+--- **Warning**: Changing this value requires direct assignment.
+---@type Vector2
+NPC.center = vector(0,0)
+
+--- A vector representing the center of the NPC.
+--- 
+--- **Warning**: Changing this value requires direct assignment.
+---@type Vector2
+NPC.centre = vector(0,0)
+
+--- A vector representing the bottom center of the NPC.
+--- 
+--- **Warning**: Changing this value requires direct assignment.
+---@type Vector2
+NPC.bottomCenter = vector(0,0)
+
+--- A vector representing the bottom center of the NPC.
+--- 
+--- **Warning**: Changing this value requires direct assignment.
+---@type Vector2
+NPC.bottomCentre = vector(0,0)
+
+NPC.__type = "NPC"
+
+--- Checks whether the NPC collides with an object collide with eachother.
+---
+--- Syntactic sugar for Misc.canCollideWith(self, other) 
+--- @param other Block|NPC|Player The object to check.
+--- @return boolean canCollide True if the NPC can collide with the object, false otherwise.
+function NPC:canCollideWith(other) end
+
+--- Checks whether the NPC collides with objects in a given collision group.
+---
+--- Syntactic sugar for Misc.collidesWithGroup(self, group)
+--- @param collisionGroup string The collision group to check against.
+--- @return boolean canCollide True if the NPC can collide with the group, false otherwise.
+function NPC:collidesWithGroup(collisionGroup) end
 
 --- Returns a value of the NPC struct at a specific memory address-offset. If a value is provided, sets the value at the specified memory offset.
 --- @param offset number|NPCMemoryOffset Memory offset to access or modify.

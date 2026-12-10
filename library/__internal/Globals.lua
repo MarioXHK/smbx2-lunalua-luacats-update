@@ -108,7 +108,7 @@ NPC_ID = nil
 
 ---Id of the block if this file's name adheres to the block-file name format.
 ---
----Example: `block-799.lua` means this value is equal to `799`.
+---Example: `block-977.lua` means this value is equal to `977`.
 ---@type integer
 BLOCK_ID = nil
 

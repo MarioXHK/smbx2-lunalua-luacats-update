@@ -51,6 +51,14 @@ function Player.setCostume(character, costumeName, volatile) end
 --- @return string costumeName The name of the costume.
 function Player.getCostume(character) end
 
+--- The first player object.
+---@type Player
+player = {}
+
+--- The second player object, or `nil` if only one player is in the level.
+---@type Player?
+player2 = {}
+
 ---@class Player : CollisionObject, TypeFieldedClass
 --- @field ToadDoubleJReady integer # Equivalent to `Player:mem(0x0, FIELD_WORD)`.
 --- @field SparklingEffect integer # Equivalent to `Player:mem(0x2, FIELD_WORD)`.
@@ -177,6 +185,8 @@ function Player.getCostume(character) end
 --- @field Unknown156 integer # Equivalent to `Player:mem(0x156, FIELD_WORD)`.
 local PlayerInstance = {}
 
+PlayerInstance.__type = "Player"
+
 PlayerInstance.data = {
 	_basegame = {},
 }
@@ -239,6 +249,10 @@ function PlayerInstance:isOnGround() end
 --- @return boolean isOnGround Whether the player is on the ground.
 function PlayerInstance:isGroundTouching() end
 
+--- Returns true if the player is currently in water.
+--- @return boolean isUnderwater Whether the player is underwater.
+function PlayerInstance:isUnderwater() end
+
 --- Returns true if the player is climbing.
 --- @return boolean isClimbing Whether the player is climbing.
 function PlayerInstance:isClimbing() end
@@ -246,6 +260,10 @@ function PlayerInstance:isClimbing() end
 --- Returns true if the player is invincible.
 --- @return boolean isInvincible Whether the player is invincible.
 function PlayerInstance:isInvincible() end
+
+--- Returns true if the player is dead.
+--- @return boolean isDead Whether the player is dead.
+function PlayerInstance:isDead() end
 
 --- Sets the current sprite on the spritesheet.
 --- @param x number The x coordinate on the spritesheet.
@@ -299,14 +317,14 @@ function PlayerInstance:setFrame(frame) end
 function PlayerInstance:setFrame(x, y) end
 
 --- Gets the player's current frame as a spritesheet frame.
---- @param absolute boolean?
---- @return number frame The current frame.
-function PlayerInstance:getFrame(absolute) end
+--- @param frame number The frame to retrieve.
+--- @return number The current frame.
+function PlayerInstance:getFrame(frame) end
 
 --- Gets the player's current frame as x and y coordinates on the spritesheet.
---- @param absolute boolean?
+--- @param frame number The frame to retrieve.
 --- @return number x, number y The x and y coordinates on the spritesheet for the frame.
-function PlayerInstance:getFrame(absolute) end
+function PlayerInstance:getFrame(frame) end
 
 --- Instantly teleports the player to the target position.
 --- @param x number The x-coordinate of the target position.
@@ -314,15 +332,24 @@ function PlayerInstance:getFrame(absolute) end
 --- @param bottomCenterAligned boolean? If `true`, aligns the bottom center of the player's hitbox with the coordinates; otherwise, aligns the top left corner.
 function PlayerInstance:teleport(x, y, bottomCenterAligned) end
 
----@return boolean isUnderwater If the player is underwater.
-function PlayerInstance:isUnderwater() end
+--- Checks whether the player collides with an object.
+---
+--- Syntactic sugar for Misc.canCollideWith(self, other) 
+--- @param other Block|NPC|Player The object to check.
+--- @return boolean canCollide True if the player can collide with the object, false otherwise.
+function PlayerInstance:canCollideWith(other) end
 
----@return boolean isDead If the player is dead.
-function PlayerInstance:isDead() end
+--- Checks whether the player collides with objects in a given collision group.
+---
+--- Syntactic sugar for Misc.collidesWithGroup(self, group)
+--- @param collisionGroup string The collision group to check against.
+--- @return boolean canCollide True if the player can collide with the group, false otherwise.
+function PlayerInstance:collidesWithGroup(collisionGroup) end
 
---- The player's index in the internal list of players. Read only.
+
+--- The player's index in the internal list of players. (Read-only)
 ---@type number
-PlayerInstance.idx = nil
+PlayerInstance.idx = 0
 
 --- If the player instance is valid.
 --- @type boolean
@@ -334,43 +361,83 @@ PlayerInstance.FacingDirection = nil
 
 --- The player's x coordinate (left edge of the hitbox).
 ---@type number
-PlayerInstance.x = nil
+PlayerInstance.x = 0
 
 --- The player's y coordinate (top edge of the hitbox).
 ---@type number
-PlayerInstance.y = nil
+PlayerInstance.y = 0
+
+--- The right edge of the player, based on their X position and width.
+---@type number
+PlayerInstance.right = 0
+
+--- The bottom edge of the player, based on their Y position and height.
+---@type number
+PlayerInstance.bottom = 0
+
+--- The horizontal center of the player, based on their X position and width.
+---@type number
+PlayerInstance.centerX = 0
+
+--- The vertical center of the player, based on their Y position and height.
+---@type number
+PlayerInstance.centerY = 0
+
+--- The horizontal center of the player, based on their X position and width.
+---@type number
+PlayerInstance.centreX = 0
+
+--- The vertical center of the player, based on their Y position and height.
+---@type number
+PlayerInstance.centreY = 0
+
+--- A vector representing the center of the player. 
+---@type Vector2
+PlayerInstance.center = vector(0,0)
+
+--- A vector representing the center of the player. 
+---@type Vector2
+PlayerInstance.centre = vector(0,0)
+
+--- A vector representing the bottom center of the player. 
+---@type Vector2
+PlayerInstance.bottomCenter = vector(0,0)
+
+--- A vector representing the bottom center of the player. 
+---@type Vector2
+PlayerInstance.bottomCentre = vector(0,0)
 
 --- The width of the player's hitbox.
 ---@type number
-PlayerInstance.width = nil
+PlayerInstance.width = 0
 
 --- The height of the player's hitbox.
 ---@type number
-PlayerInstance.height = nil
+PlayerInstance.height = 0
 
 --- The player's horizontal speed.
 ---@type number
-PlayerInstance.speedX = nil
+PlayerInstance.speedX = 0
 
 --- The player's vertical speed.
 ---@type number
-PlayerInstance.speedY = nil
+PlayerInstance.speedY = 0
 
 --- The number of frames the player has been sliding while not colliding with a slope.
 ---@type number
-PlayerInstance.slidingTimeSinceOnSlope = nil
+PlayerInstance.slidingTimeSinceOnSlope = 0
 
 --- The player's facing direction. Can be either -1 or 1.
----@type 1|-1
-PlayerInstance.direction = nil
+---@type number
+PlayerInstance.direction = 1
 
---- A rectangle of the distance between the player and the edges of the camera.
----@type rectangle
+--- Returns a RECT of the distance between the player and the edges of the camera.
+---@type RECT
 PlayerInstance.screen = nil
 
 --- The index of the section the player is in.
 ---@type number
-PlayerInstance.section = nil
+PlayerInstance.section = 0
 
 --- Gets a reference to the section the player is in.
 ---@type Section
@@ -378,27 +445,27 @@ PlayerInstance.sectionObj = nil
 
 --- The player's current powerup state.
 ---@type number
-PlayerInstance.powerup = nil
+PlayerInstance.powerup = 0
 
 --- ID of the NPC in the player's reserve item box.
 ---@type number
-PlayerInstance.reservePowerup = nil
+PlayerInstance.reservePowerup = 0
 
 --- Whether the player is currently in the Mega Mushroom state.
 ---@type boolean
-PlayerInstance.isMega = nil
+PlayerInstance.isMega = false
 
 --- Whether the player should keep their Tier 2 Powerup when transforming into the Mega state.
 ---@type boolean
-PlayerInstance.keepPowerOnMega = nil
+PlayerInstance.keepPowerOnMega = false
 
 --- Whether the player is currently affected by a Starman's invulnerability.
 ---@type boolean
-PlayerInstance.hasStarman = nil
+PlayerInstance.hasStarman = false
 
 --- The player's current character index.
 ---@type number
-PlayerInstance.character = nil
+PlayerInstance.character = 0
 
 --- The NPC currently held by the player. If the player is not holding an NPC, this value is nil.
 ---@type NPC?
@@ -418,27 +485,44 @@ PlayerInstance.climbingBGO = nil
 
 --- Mirror to isClimbing().
 ---@type boolean
-PlayerInstance.climbing = nil
+PlayerInstance.climbing = false
 
 --- Ignores collision with blocks.
 ---@type boolean
-PlayerInstance.noblockcollision = nil
+PlayerInstance.noblockcollision = false
 
 --- Ignores collision with NPCs.
 ---@type boolean
-PlayerInstance.nonpcinteraction = nil
+PlayerInstance.nonpcinteraction = false
 
 --- Ignores collision with other Players.
 ---@type boolean
-PlayerInstance.noplayerinteraction = nil
+PlayerInstance.noplayerinteraction = false
 
 --- If the player is currently in a clear pipe.
 ---@type boolean
-PlayerInstance.inClearPipe = nil
+PlayerInstance.inClearPipe = false
+
+--- The index of the current movement direction if the player is inside a clear pipe (defaults to 0 if not in one.)
+---@type number
+PlayerInstance.clearPipeDirection = 0
 
 --- If the player is currently in a launch barrel.
 ---@type boolean
-PlayerInstance.inLaunchBarrel = nil
+PlayerInstance.inLaunchBarrel = false
+
+
+--- If the player is currently on slippery ground.
+---@type boolean
+PlayerInstance.onSlipperyGround = false
+
+--- If the player is currently a fairy.
+---@type boolean
+PlayerInstance.isFairy = false
+
+--- Powerup blinking state (flickers between true and false)
+---@type boolean
+PlayerInstance.invincibilityFlash = false
 
 --- The type of mount currently mounted by the player.
 ---@type MountType
@@ -450,11 +534,39 @@ PlayerInstance.mountColor = nil
 
 --- The player's death timer. If >0, the player has died.
 ---@type number
-PlayerInstance.deathTimer = nil
+PlayerInstance.deathTimer = 0
+
+--- The player's invincibility timer.
+---@type number
+PlayerInstance.invincibilityTimer = 0
+
+--- The cooldown timer for Link's slash.
+---@type number
+PlayerInstance.slashTimer = 0
+
+--- The timer for grabbing objects from above (herb, grabtop NPCs)
+---@type number
+PlayerInstance.grabTopTimer = 0
+
+--- The timer for remaining in the tanooki statue state.
+---@type number
+PlayerInstance.tanookiStatueTimer = 0
+
+--- The cooldown timer for using warps.
+---@type number
+PlayerInstance.warpCooldown = 0
+
+--- The cooldown timer for jumping onto mounts.
+---@type number
+PlayerInstance.mountingCooldown = 0
+
+--- The cooldown timer for changing into the tanooki statue.
+---@type number
+PlayerInstance.tanookiStatueCooldown = 0
 
 --- The player's current animation frame. Values correspond to a specific chart.
 ---@type number
-PlayerInstance.frame = nil
+PlayerInstance.frame = 0
 
 --- The player's current forced state.
 ---@type PlayerForcedState
@@ -462,7 +574,7 @@ PlayerInstance.forcedState = nil
 
 --- The timer related to the player's current forced state.
 ---@type number
-PlayerInstance.forcedTimer = nil
+PlayerInstance.forcedTimer = 0
 
 ---@class PlayerKeysMap
 local playerKeys = {
@@ -503,109 +615,81 @@ PlayerInstance.keys = {
 ---@type PlayerKeysMap
 PlayerInstance.rawKeys = nil
 
+--- Whether the player is currently sliding on a slope.
+---@type boolean
+PlayerInstance.slidingOnSlope = false
+
+--- Whether the player is sliding fast enough to kill enemies.
+---@type boolean
+PlayerInstance.slidingQuickly = false
+
+--- Whether the player is currently ducking.
+---@type boolean
+PlayerInstance.isDucking = false
+
+--- Whether the player is currently performing a spin jump.
+---@type boolean
+PlayerInstance.isSpinJumping = false
+
+--- Whether the player is currently in the tanooki statue form.
+---@type boolean
+PlayerInstance.isTanookiStatue = false
+
+--- Whether the player is currently riding a rainbow shell.
+---@type boolean
+PlayerInstance.rainbowShellSurfing = false
+
 --- Whether the player is currently pressing up.
 ---@type boolean
-PlayerInstance.upKeyPressing = nil
+PlayerInstance.upKeyPressing = false
 
 --- Whether the player is currently pressing down.
 ---@type boolean
-PlayerInstance.downKeyPressing = nil
+PlayerInstance.downKeyPressing = false
 
 --- Whether the player is currently pressing left.
 ---@type boolean
-PlayerInstance.leftKeyPressing = nil
+PlayerInstance.leftKeyPressing = false
 
 --- Whether the player is currently pressing right.
 ---@type boolean
-PlayerInstance.rightKeyPressing = nil
+PlayerInstance.rightKeyPressing = false
 
 --- Whether the player is currently pressing jump.
 ---@type boolean
-PlayerInstance.jumpKeyPressing = nil
+PlayerInstance.jumpKeyPressing = false
 
 --- Whether the player is currently pressing altJump.
 ---@type boolean
-PlayerInstance.altJumpKeyPressing = nil
+PlayerInstance.altJumpKeyPressing = false
 
 --- Whether the player is currently pressing altRun.
 ---@type boolean
-PlayerInstance.altRunKeyPressing = nil
+PlayerInstance.altRunKeyPressing = false
 
 --- Whether the player is currently pressing run.
 ---@type boolean
-PlayerInstance.runKeyPressing = nil
+PlayerInstance.runKeyPressing = false
 
 --- Whether the player is currently pressing dropItem.
 ---@type boolean
-PlayerInstance.dropItemKeyPressing = nil
+PlayerInstance.dropItemKeyPressing = false
 
 --- Whether the player is currently pressing pause.
 ---@type boolean
-PlayerInstance.pauseKeyPressing = nil
+PlayerInstance.pauseKeyPressing = false
 
 --- The collision group this player belongs to.
 ---@type string
-PlayerInstance.collisionGroup = nil
+PlayerInstance.collisionGroup = ""
 
 --- The numerical index of the collision group this player belongs to. Used internally to make collision checks faster.
 ---@type number
-PlayerInstance.collisionGroupIndex = nil
+PlayerInstance.collisionGroupIndex = 0
 
 --- A list of all weights attached to the player.
 ---@type WeightContainer[]
-PlayerInstance._weightContainers = nil
-
----@type boolean
-PlayerInstance.onSlipperyGround = nil
-
----@type boolean
-PlayerInstance.isFairy = nil
-
----@type number
-PlayerInstance.slashTimer = nil
-
----@type boolean
-PlayerInstance.slidingOnSlope = nil
-
----@type number
-PlayerInstance.grabTopTimer = nil
-
----@type boolean
-PlayerInstance.slidingQuickly = nil
-
----@type boolean
-PlayerInstance.rainbowShellSurfing = nil
-
----@type boolean
-PlayerInstance.isTanookiStatue = nil
-
----@type number
-PlayerInstance.tanookiStatueCooldown = nil
-
----@type number
-PlayerInstance.tanookiStatueTimer = nil
-
----@type boolean
-PlayerInstance.isSpinJumping = nil
-
----@type number
-PlayerInstance.mountingCooldown = nil
-
----@type boolean
-PlayerInstance.isDucking = nil
-
----@type number
-PlayerInstance.invincibilityTimer = nil
-
----@type boolean
-PlayerInstance.invincibilityFlash = nil
-
----@type number
-PlayerInstance.warpCooldown = nil
-
----The direction the player is facing in a clear pipe (or 0 if they're not in a clear pipe).
----@type -1|0|1
-PlayerInstance.clearPipeDirection = nil
+PlayerInstance._weightContainers = {}
 
 ---@alias PlayerMemoryOffset
 --- | `0x00` # Can Toad use his double jump? Use field `canDoubleJump`. `FIELD_BOOL`
@@ -678,11 +762,3 @@ PlayerInstance.clearPipeDirection = nil
 --- | `0xBA` # Index of the player currently on the tongue (0 if no player). `FIELD_WORD`
 --- | `0xBC` # Mounting cooldown. `FIELD_WORD`
 --- | `0xBE` # Unused. `FIELD_WORD`
-
---- The first player object.
----@type Player
-player = nil
-
---- The second player object, or `nil` if only one player is in the level.
----@type Player?
-player2 = nil

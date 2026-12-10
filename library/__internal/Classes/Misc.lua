@@ -133,6 +133,15 @@ function Misc.coins() end
 --- @param playCoinSound boolean Whether to play the coin sound.
 function Misc.coins(coins, playCoinSound) end
 
+--- Returns the current value of the life counter.
+--- @return number coins The current life counter value.
+function Misc.lives() end
+
+--- Sets the current value of the life counter. If playSound is set to true, it plays either the default 1up sound or the default death sound depending on whether the change results in the player gaining or losing lives.
+--- @param lives number The value of lives to add to the life counter.
+--- @param playSound boolean Whether to play the 1up or death sound.
+function Misc.lives(lives, playSound) end
+
 --- Spawns a score effect at the given position. Plays the coin or 1-up sound if not suppressed.
 --- @param index number The score value index.
 --- @param position { x: number, y: number } The position where the score effect should appear.
@@ -162,7 +171,7 @@ function Misc.cheatBuffer(value) end
 function Misc.getCursorPosition() end
 
 --- Sets the cursor appearance.
---- @param image LuaImageResource|false|nil The cursor image. Set to nil to reset to default, or false to hide the cursor.
+--- @param image Texture|false|nil The cursor image. Set to nil to reset to default, or false to hide the cursor.
 --- @param xHotspot number? The x-coordinate of the cursor hotspot.
 --- @param yHotspot number? The y-coordinate of the cursor hotspot.
 function Misc.setCursor(image, xHotspot, yHotspot) end
@@ -249,6 +258,32 @@ function Misc.SetPlayerFilterBounceFix(enabled) end
 --- @param enabled boolean Whether to enable the fix.
 function Misc.SetNPCSectionFix(enabled) end
 
+--- Sets the state of the moving fence fix (enabled by default). 
+---
+--- **Warning**: Player field climbingBGO won't work and player offset 0x2C is always -1 when climbing on a BGO if this fix is disabled!
+--- @param enabled boolean Whether to enable the fix.
+function Misc.SetMovingFenceBugFix(enabled) end
+
+--- Sets the state of the moving vine fix (enabled by default).
+--- @param enabled boolean Whether to enable the fix.
+function Misc.SetMovingVineBugFix(enabled) end
+
+--- Sets the state of the invisible fence fix (enabled by default).
+--- @param enabled boolean Whether to enable the fix.
+function Misc.SetInvisibleFenceBugFix(enabled) end
+
+--- Sets the state of the reserve item height fix (enabled by default).
+--- @param enabled boolean Whether to enable the fix.
+function Misc.SetReserveItemHeightFix(enabled) end
+
+--- Sets the state of the frame-perfect despawn bug fix (currently disabled by default).
+--- @param enabled boolean Whether to enable the fix.
+function Misc.SetNPCRespawnFix(enabled) end
+
+--- Sets the state of the NPC-cling-to-ceiling fix (enabled by default).
+--- @param fullscreen boolean Whether to enable fix.
+function Misc.SetNPCCeilingBugFix(fullscreen) end
+
 --- Sets the state of the slide jump fix (enabled by default).
 --- @param enabled boolean Whether to enable the fix.
 function Misc.SetSlideJumpFix(enabled) end
@@ -257,6 +292,7 @@ function Misc.SetSlideJumpFix(enabled) end
 --- @param enabled boolean Whether to enable the fix.
 ---
 --- *Note*: `Player` field `climbingBGO` won't work and player offset 0x2C is always -1 if this fix is disabled!
+---@deprecated Sets both Misc.SetMovingFenceBugFix and Misc.SetInvisibleFenceBugFix.
 function Misc.SetFenceBugFix(enabled) end
 
 --### Static Time functions
@@ -334,7 +370,7 @@ function Misc.saveSlot() end
 function Misc.saveSlot(slot) end
 
 --- Loads another episode given by the episode title. If the episode was not found then false is returned. If succeeded, true is returned.
---- 
+---
 --- The actual switch is done during the next internal SMBX code execution (after the next onTick event finishes). Additional code may run between calling this function and the game loading the new episode. Holding the run button may interrupt this process and the game may stay at the title screen.
 --- @param episodeTitle string The title of the episode to load.
 --- @return boolean didLoad True if the episode was loaded successfully, false otherwise.
@@ -358,6 +394,13 @@ function Misc.GetSelectedControllerPowerLevel(playerIndex) end
 --- @return string name The name of the controller.
 function Misc.GetSelectedControllerName(playerIndex) end
 
+--- Returns the position of the control stick for the given controller.
+--- @param playerIndex number The index of the player.
+--- @return number x horizontal position of the control stick
+--- @return number y vertical position of the control stick
+function Misc.GetSelectedControllerStickPosition(playerIndex) end
+
+
 --### Static loadscreen functions
 
 --- Forces the load screen to be alive for a minimum amount of time. By default, the load screen finishes as soon as it's able to, but using this function, a minimum length can be enforced (for example, 0.5 for half a second).
@@ -367,7 +410,7 @@ function Misc.GetSelectedControllerName(playerIndex) end
 function Misc.setLoadScreenTimeout(seconds) end
 
 --- Returns whether loading has finished.
---- 
+---
 --- **Warning**: Static loadscreen functions can only be called from loadscreen.lua!
 --- @return boolean isFinished True if loading has finished, false otherwise.
 function Misc.getLoadingFinished() end
@@ -398,7 +441,6 @@ function Misc.monitor(object, fields, title) end
 --- @param object table The object to stop monitoring.
 function Misc.stopMonitoring(object) end
 
-
 --- Spawns a little red warning in the corner of the screen during edit mode. Once the level is reloaded, it will display a more elaborate call stack dialog with the warning message.
 ---
 --- Useful for notifying users of deprecated code or unintended situations.
@@ -413,7 +455,7 @@ function Misc.warn(warningMessage, severity) end
 function Misc.setWindowTitle(title) end
 
 --- Sets the icon of the game window.
---- @param icon LuaImageResource The icon of the game window.
+--- @param icon Texture The icon of the game window.
 function Misc.setWindowIcon(icon) end
 
 --### Static file path and name functions
@@ -629,15 +671,6 @@ function Misc._npcCollect(...) end
 ---@return ...
 function Misc._playerHarm(...) end
 
----Set to true by default.
----@param state boolean
-function Misc.SetNPCCeilingBugFix(state) end
-
----For querying controller stick position.
----@param playerNum? integer
----@return number x, number y
-function Misc.GetSelectedControllerStickPosition(playerNum) end
-
 --### Static collision group variables
 
 --- The collision matrix. Misc.groupsCollide\[a\]\[b\] contains whether groups a and b collide and can be modified.
@@ -647,9 +680,9 @@ function Misc.GetSelectedControllerStickPosition(playerNum) end
 Misc.groupsCollide = nil
 
 ---@alias PowType
---- | `Misc.powType.LEGACY`
---- | `Misc.powType.SMB2`
---- | `Misc.powType.SMW`
+---| `Misc.powType.LEGACY`
+---| `Misc.powType.SMB2`
+---| `Misc.powType.SMW`
 
 Misc.powType = {}
 Misc.powType.LEGACY = 1
