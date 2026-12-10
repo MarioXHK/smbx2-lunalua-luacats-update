@@ -15,11 +15,6 @@ function currencies.getCurrency(name) end
 ---@return Currency currency
 function currencies.registerCurrency(name,icon) end
 
---- Registers one of the default currencies to mark them as active.
----@param currency Currency
----@return Currency currency
-function currencies.registerCurrency(currency) end
-
 --- All coin types. Uses the basegame coin counter to track of increments.
 ---@type Currency
 currencies.CURRENCY_COINS = nil
