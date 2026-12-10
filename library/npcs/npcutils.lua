@@ -35,12 +35,12 @@ function npcutils.faceNearestPlayer(npcObject) end
 
 --- Used for calculating an NPC's frame based on the properties of its current frame cycle.
 ---@param npcObject NPC
----@param args NU.FBFArgs
+---@param args NU.FBFArgs?
 function npcutils.getFrameByFramestyle(npcObject,args) end
 
 --- Returns the total number of animation frames on the NPC based on advanced properties.
 ---@param npcObject NPC
----@param args NU.TFBFArgs
+---@param args NU.TFBFArgs?
 function npcutils.getTotalFramesByFramestyle(npcObject,args) end
 
 ---@class NU.DrawArgs
@@ -60,7 +60,7 @@ function npcutils.getTotalFramesByFramestyle(npcObject,args) end
 
 --- Draws the NPC to the scene according to the provided render arguments. If no arguments are specified, the NPC renders identically to how it usually would.
 ---@param npcObject NPC
----@param args NU.DrawArgs
+---@param args NU.DrawArgs?
 function npcutils.drawNPC(npcObject,args) end
 
 --- Randomizes the NPC's facing direction.
