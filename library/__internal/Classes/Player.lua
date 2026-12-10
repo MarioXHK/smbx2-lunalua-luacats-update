@@ -53,11 +53,11 @@ function Player.getCostume(character) end
 
 --- The first player object.
 ---@type Player
-player = {}
+player = nil
 
 --- The second player object, or `nil` if only one player is in the level.
 ---@type Player?
-player2 = {}
+player2 = nil
 
 ---@class Player : CollisionObject, TypeFieldedClass
 --- @field ToadDoubleJReady integer # Equivalent to `Player:mem(0x0, FIELD_WORD)`.

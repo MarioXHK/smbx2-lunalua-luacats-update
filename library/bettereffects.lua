@@ -4,10 +4,8 @@
 local bfx = {}
 
 -- Set this to false to enable the full overriding of vanilla effect support (experimental)
+---@type boolean
 bfx.restricted = true
-
---- Internal event
-function bfx.onInitAPI() end
 
 --postpone loading to onStart to allow custom defined imports
 function bfx.onStart() end
@@ -21,6 +19,15 @@ function bfx.getEffectSpawners(id) end
 ---@param id number|number[]?
 ---@return EffectParticle
 function bfx.getEffectObjects(id) end
+
+
+
+
+
+
+
+--- Internal event
+function bfx.onInitAPI() end
 
 --- Internal event
 function bfx.onInit(fx) end
