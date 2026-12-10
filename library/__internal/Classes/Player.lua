@@ -201,13 +201,13 @@ PlayerInstance._idx = nil
 PlayerInstance._ptr = nil
 
 --- Returns a value of the Player struct at a specific memory address-offset.
---- @param offset number|PlayerMemoryOffset The memory address-offset.
+--- @param offset PlayerMemoryOffset The memory address-offset.
 --- @param type MemoryFieldType The type of the field.
 --- @return any value The value at the specified memory address-offset.
 function PlayerInstance:mem(offset, type) end
 
 --- Sets a value of the Player struct at a specific memory address-offset.
---- @param offset number|PlayerMemoryOffset The memory address-offset.
+--- @param offset PlayerMemoryOffset The memory address-offset.
 --- @param type MemoryFieldType The type of the field.
 --- @param value any The value to set at the specified memory address-offset.
 function PlayerInstance:mem(offset, type, value) end
@@ -762,3 +762,56 @@ PlayerInstance._weightContainers = {}
 --- | `0xBA` # Index of the player currently on the tongue (0 if no player). `FIELD_WORD`
 --- | `0xBC` # Mounting cooldown. `FIELD_WORD`
 --- | `0xBE` # Unused. `FIELD_WORD`
+--- | `0x108` # Mount ID. *Use field mount.* `FIELD_WORD`
+--- | `0x10A` # Mount color. *Use field mountColor.* `FIELD_WORD`
+--- | `0x10C` # Yoshi: Whether the tongue is out. Boots: Whether the player is able to jump while hopping. `FIELD_WORD`
+--- | `0x10E` # Yoshi: Y-Offset. Boots: Turns 0 when ducking, goes from 5 to -6 when not. Related to player Y-speed. `FIELD_WORD`
+--- | `0x110` # Current frame for Shoe/Clown Car, unused for Yoshi. `FIELD_WORD`
+--- | `0x112` # Current powerup. *Use field powerup.* `FIELD_WORD`
+--- | `0x114` # Current animation frame shown. *Use field frame.* `FIELD_WORD`
+--- | `0x118` # Animation timer. `FIELD_FLOAT`
+--- | `0x11C` # Frames left of upwards jump momentum while holding jump (this is how the game handles jumping). `FIELD_WORD`
+--- | `0x11E` # Has the player already used the jump button? (Can be set to false to disable jumping) `FIELD_BOOL`
+--- | `0x120` # Has the player already used the altJump button? (Can be set to false to disable spinjumping or getting out of a mount) `FIELD_BOOL`
+--- | `0x122` # Forced state. *Use field forcedState.* `FIELD_WORD`
+--- | `0x124` # Forced state timer. *Use field forcedTimer.* `FIELD_DFLOAT`
+--- | `0x12C` # Has the player already used the down button? (Used for purple yoshi ground pound) `FIELD_BOOL`
+--- | `0x12E` # In ducking state? `FIELD_BOOL`
+--- | `0x130` # Has the player not already used the dropItem button? `FIELD_BOOL`
+--- | `0x132` # Has the player's hitbox height changed while in the air this frame? `FIELD_BOOL`
+--- | `0x134` # Has the player's hitbox height changed this frame? `FIELD_BOOL`
+--- | `0x136` # Was spit out of Yoshi's mouth? `FIELD_BOOL`
+--- | `0x138` # X-momentum push `FIELD_FLOAT`
+--- | `0x13C` # Has the player died? `FIELD_BOOL`
+--- | `0x13E` # Player death timer. *Use field deathTimer.* `FIELD_WORD`
+--- | `0x140` # Powerup blinking timer. (Decrements from 50 (powerup) or 150 (hurt) back to 0, player is invulnerable when this is nonzero) `FIELD_WORD`
+--- | `0x142` # Powerup blinking state. (flickers between true and false) `FIELD_BOOL`
+--- | `0x144` # Set when the player bounces on an NPC or exits the clown car. It prevents the player from getting crushed by ceiling blocks for the next frame. `FIELD_WORD`
+--- | `0x146` # Bottom collision (set to 2 on contact, counts down) (used for getting crushed) `FIELD_WORD`
+--- | `0x148` # Left collision (set to 2 on contact, counts down) (used for getting crushed) `FIELD_WORD`
+--- | `0x14A` # Top collision (set to 2 on contact, counts down) (used for getting crushed) `FIELD_WORD`
+--- | `0x14C` # Right collision (set to 2 on contact, counts down) (used for getting crushed) `FIELD_WORD`
+--- | `0x14E` # Pushed by a moving layer/NPC (set to 2 on contact, counts down) (used for getting crushed) `FIELD_WORD`
+--- | `0x150` # Unused. `FIELD_FLOAT`
+--- | `0x154` # Index of NPC being held (stores the index into the NPC array + 1) (index to a specific NPC that was generated only, -1 can't carry anything) *Use field holdingNPC unless you need to force players to hold an NPC* `FIELD_WORD`
+--- | `0x156` # Is the stickyfingers cheat active? `FIELD_BOOL`
+--- | `0x158` # Reserve itembox contents. (0 is empty) *Use field reservePowerup.* `FIELD_WORD`
+--- | `0x15A` # Current section index. *Use field section.* `FIELD_WORD`
+--- | `0x15C` # Warp cooldown timer. `FIELD_WORD`
+--- | `0x15E` # Target warp exit ID. (not reset after finished warping) `FIELD_WORD`
+--- | `0x160` # Cooldown for several types of projectiles. (fireballs, hammers, link slash, yoshi tongue, etc.) `FIELD_WORD`
+--- | `0x162` # Secondary projectile cooldown. (link projectiles) `FIELD_WORD`
+--- | `0x164` # Tail swipe timer. `FIELD_WORD`
+--- | `0x168` # P-Speed/running counter for leaf flight. (Mario needs 35, Luigi needs 40, Peach needs 80, Toad needs 60, Link needs 10) `FIELD_FLOAT`
+--- | `0x16C` # Can start flying? `FIELD_BOOL`
+--- | `0x16E` # Is currently flying? `FIELD_BOOL`
+--- | `0x170` # Flight time remaining. `FIELD_WORD`
+--- | `0x172` # Run button already used? (Can be set to false to prevent run button actions such as fireballs) `FIELD_BOOL`
+--- | `0x174` # Jump button already used? (Can be set to false to disable leaf Toad's double jump) `FIELD_BOOL`
+--- | `0x176` # Index of NPC being stood on (stores the index into the NPC array + 1, 0 when not standing on an NPC, equal to -player index when standing on a moving block) *Use field standingNPC* `FIELD_WORD`
+--- | `0x178` # Set to 56 when the player is standing on a clown car controlled by another player, otherwise set to 0. `FIELD_WORD`
+--- | `0x17A` # Jump button already used? (Can be set to false to disable entering levels on the map) `FIELD_BOOL`
+--- | `0x17C` # Stores how much the player has been pushed by blocks while driving a Clown Car. Used to correct the relative locations of other players and NPCs standing on the Clown Car after the driving player's horizontal speed was applied to them. `FIELD_WORD`
+--- | `0x180` # Unused. `FIELD_WORD`
+--- | `0x182` # Unused. `FIELD_WORD`
+--- | `0x184` # Unused. `FIELD_WORD`

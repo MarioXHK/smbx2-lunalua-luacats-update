@@ -413,11 +413,16 @@ function NPC:canCollideWith(other) end
 --- @return boolean canCollide True if the NPC can collide with the group, false otherwise.
 function NPC:collidesWithGroup(collisionGroup) end
 
---- Returns a value of the NPC struct at a specific memory address-offset. If a value is provided, sets the value at the specified memory offset.
---- @param offset number|NPCMemoryOffset Memory offset to access or modify.
+--- Returns a value of the NPC struct at a specific memory address-offset.
+--- @param offset NPCMemoryOffset Memory offset to access or modify.
 --- @param type MemoryFieldType The type of data to read or write.
---- @param value? any The value to set at the specified offset (optional).
---- @return any value Returns the value at the specified memory offset if no value is provided, otherwise returns nil.
+--- @return any value Returns the value at the specified memory offset.
+function NPC:mem(offset, type) end
+
+--- Sets a value of the NPC struct at a specific memory address-offset.
+--- @param offset NPCMemoryOffset Memory offset to access or modify.
+--- @param type MemoryFieldType The type of data to read or write.
+--- @param value any The value to set at the specified offset.
 function NPC:mem(offset, type, value) end
 
 --- Harms the NPC, inflicting damage upon it. Can optionally specify a harm type, the amount of damage dealt, and the score combo multiplier. Damage is ignored by NPCs that die in one hit. Returns the new score combo multiplier.

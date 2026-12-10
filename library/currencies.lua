@@ -27,10 +27,18 @@ currencies.CURRENCY_STARCOINS = nil
 ---@type Currency
 currencies.CURRENCY_DRAGONCOINS = nil
 
+---@class CurrencyLimit
+---@field value number The most the currency can be
+---@field func function The function that runs when the limit is exceeded
+local climit
+
 ---@class Currency
 ---@field hijackDefaultCounter boolean True for CURRENCY_COINS. This indicates that a currency reads the default coin counter. If a currency doing this is registered, the default coin counter will always be 0, and the hijacking currency's counter will see changes to what would otherwise be the default coin counter instead.
 ---@field name string Name of the counter.
 ---@field icon Texture? Icon of the counter.
+---@field _value number Internal value of currency
+---@field _limit CurrencyLimit? Internal value of limit
+---@field _cointypes table<integer,number> Internal map of NPC IDs to their value when collected
 local currency = {}
 
 --- Registers a coin to the currency. The value determines by how much the counter increases.

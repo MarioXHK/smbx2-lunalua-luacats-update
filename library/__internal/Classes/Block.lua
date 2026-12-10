@@ -276,13 +276,13 @@ function Block.registerEvent(...) end
 function Block.count(...) end
 
 --- Returns a value of the Block struct at a specific memory address-offset.
---- @param offset integer|BlockMemoryOffset The memory address-offset.
+--- @param offset BlockMemoryOffset The memory address-offset.
 --- @param type MemoryFieldType The type of the field.
 --- @return any value The value at the specified memory address-offset.
 function Block:mem(offset, type) end
 
 --- Sets a value of the Block struct at a specific memory address-offset.
---- @param offset integer|BlockMemoryOffset The memory address-offset.
+--- @param offset BlockMemoryOffset The memory address-offset.
 --- @param type MemoryFieldType The type of the field.
 --- @param value any The value to set at the specified memory address-offset.
 function Block:mem(offset, type, value) end
@@ -406,35 +406,35 @@ function Block:canCollideWith(other) end
 function Block:collidesWithGroup(collisionGroup) end
 
 ---@alias BlockMemoryOffset
---- | `0x00` # Toggles block slipperiness. Use field slippery.
---- | `0x02` # Respawn delay. If over 0, counts up and will eventually restore properties such as layer, ID, and contents. Only ever set in battle mode.
---- | `0x04` # How often the block gets hit (for example when Toad hits the block).
---- | `0x06` # ID at the start of the game.
---- | `0x08` # Content ID at the start of the game.
---- | `0x0C` # Event that triggers when the block is hit.
---- | `0x10` # Event that triggers when the block is destroyed.
---- | `0x14` # Event that triggers when there are no more objects on the block's layer.
---- | `0x18` # Name of the layer that the block belongs to. Use field layerName.
---- | `0x1C` # Whether or not the block is hidden. Use field isHidden or invisible.
---- | `0x1E` # ID. Use field id.
---- | `0x20` # x. Use field x.
---- | `0x28` # y. Use field y.
---- | `0x30` # Height. Use field height.
---- | `0x38` # Width. Use field width.
---- | `0x40` # Horizontal Speed. Use field speedX.
---- | `0x48` # Vertical Speed. Use field speedY.
---- | `0x50` # Content ID. Use field contentID.
---- | `0x52` # Timer for the first half of the bonk animation. Sum with 0x54 for the y offset of the bonk.
---- | `0x54` # Timer for the second half of the bonk animation. Sum with 0x52 for the y offset of the bonk.
---- | `0x56` # Y-Offset of the bonking animation. Should equal -(0x52 + 0x54).
---- | `0x58` # True when the block is marked for removal/getting hit.
---- | `0x5A` # Whether or not the block is marked as invisible in the editor.
---- | `0x5C` # Stores the ID of the NPC this block was before a P-Switch was activated.
---- | `0x5E` # Stores the ID of the Player this block belongs to. Used by the Clown Car mount (Player in Clown Car has a block associated with it).
---- | `0x60` # Stores the ID of the NPC this block belongs to. Used by things like conveyor belts and the clown car (Certain NPCs also have blocks, too).
---- | `0x62` # Set by NPCs standing on the block.
---- | `0x64` # Related to block collisions with NPCs. Possibly used to counteract an obscure glitch (?)
---- | `0x66` # Index of the NPC this block belongs to in the NPC array.
+--- | `0x00` # Toggles block slipperiness. *Use field slippery.* `FIELD_BOOL`
+--- | `0x02` # Respawn delay. If over 0, counts up and will eventually restore properties such as layer, ID, and contents. Only ever set in battle mode. `FIELD_WORD`
+--- | `0x04` # How often the block gets hit (for example when Toad hits the block). `FIELD_WORD`
+--- | `0x06` # ID at the start of the game. `FIELD_WORD`
+--- | `0x08` # Content ID at the start of the game. `FIELD_WORD`
+--- | `0x0C` # Event that triggers when the block is hit. `FIELD_STRING`
+--- | `0x10` # Event that triggers when the block is destroyed. `FIELD_STRING`
+--- | `0x14` # Event that triggers when there are no more objects on the block's layer. `FIELD_STRING`
+--- | `0x18` # Name of the layer that the block belongs to. *Use field layerName.* `FIELD_STRING`
+--- | `0x1C` # Whether or not the block is hidden. *Use field isHidden or invisible.* `FIELD_BOOL`
+--- | `0x1E` # ID. *Use field id.* `FIELD_WORD`
+--- | `0x20` # x. *Use field x.* `FIELD_DFLOAT`
+--- | `0x28` # y. *Use field y.* `FIELD_DFLOAT`
+--- | `0x30` # Height. Use field height. `FIELD_DFLOAT`
+--- | `0x38` # Width. Use field width. `FIELD_DFLOAT`
+--- | `0x40` # Horizontal Speed. Use field speedX. `FIELD_DFLOAT`
+--- | `0x48` # Vertical Speed. Use field speedY. `FIELD_DFLOAT`
+--- | `0x50` # Content ID. Use field contentID. `FIELD_WORD`
+--- | `0x52` # Timer for the first half of the bonk animation. Sum with 0x54 for the y offset of the bonk. `FIELD_WORD`
+--- | `0x54` # Timer for the second half of the bonk animation. Sum with 0x52 for the y offset of the bonk. `FIELD_WORD`
+--- | `0x56` # Y-Offset of the bonking animation. Should equal -(0x52 + 0x54). `FIELD_WORD`
+--- | `0x58` # True when the block is marked for removal/getting hit. `FIELD_BOOL`
+--- | `0x5A` # Whether or not the block is marked as invisible in the editor. `FIELD_BOOL`
+--- | `0x5C` # Stores the ID of the NPC this block was before a P-Switch was activated. `FIELD_WORD`
+--- | `0x5E` # Stores the ID of the Player this block belongs to. Used by the Clown Car mount (Player in Clown Car has a block associated with it). `FIELD_WORD`
+--- | `0x60` # Stores the ID of the NPC this block belongs to. Used by things like conveyor belts and the clown car (Certain NPCs also have blocks, too). `FIELD_WORD`
+--- | `0x62` # Set by NPCs standing on the block. `FIELD_WORD`
+--- | `0x64` # Related to block collisions with NPCs. Possibly used to counteract an obscure glitch (?) `FIELD_BOOL`
+--- | `0x66` # Index of the NPC this block belongs to in the NPC array. `FIELD_WORD`
 
 --- Configuration class for customizing block behavior and appearance in-game.
 --- @class BlockConfig : LightConfig
