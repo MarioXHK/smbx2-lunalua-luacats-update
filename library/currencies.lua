@@ -11,7 +11,7 @@ function currencies.getCurrency(name) end
 
 --- Registers a currency by name and with optional icon. The icon is used in the Lakitu Shop.
 ---@param name string
----@param icon Texture
+---@param icon Texture?
 ---@return Currency currency
 function currencies.registerCurrency(name,icon) end
 
@@ -54,7 +54,7 @@ function currency:setMoney(value) end
 
 --- Returns the current value of the counter.
 ---@return number value
-function currency:setMoney() end
+function currency:getMoney() end
 
 --- Compares the counter value to another number. True if the counter value is greater. Returns the difference as a second arg.
 ---@param valueToCompareTo number
