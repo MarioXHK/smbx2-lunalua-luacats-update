@@ -1,6 +1,7 @@
 ---@meta _
 
 ---@alias EventName
+--- | "onInitAPI"
 --- | "onStart"
 --- | "onLoad"
 --- | "onTick"
@@ -117,6 +118,11 @@
 --- | "onMouseWheelEvent"
 --- | "onCollide"
 --- | "onIntersect"
+--- | "onNPCPOWHit"
+--- | "onPostNPCPOWHit"
+--- | "onBlockPOWHit"
+--- | "onPostBlockPOWHit"
+--- | "onSaveGame"
 
 ---@alias NPCEventName
 --- | "onStartNPC"
