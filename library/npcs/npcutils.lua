@@ -68,34 +68,29 @@ function npcutils.drawNPC(npcObject,args) end
 function npcutils.setRandomDirection(npcObject) end
 
 --- Returns the NPC's gfxwidth. Falls back to the NPC's width if the gfxwidth property is 0.
----@param npcObject NPC
----@param ID integer?
+---@param npc NPC|integer
 ---@return integer gfxwidth
-function npcutils.gfxwidth(npcObject,ID) end
+function npcutils.gfxwidth(npc) end
 
 --- Returns the NPC's gfxheight. Falls back to the NPC's height if the gfxheight property is 0.
----@param npcObject NPC
----@param ID integer?
+---@param npc NPC|integer
 ---@return integer gfxheight
-function npcutils.gfxheight(npcObject,ID) end
+function npcutils.gfxheight(npc) end
 
 --- Returns the NPC's frames, accounting for edge cases.
----@param npcObject NPC
----@param ID integer?
+---@param npc NPC|integer
 ---@return integer frames
-function npcutils.frames(npcObject,ID) end
+function npcutils.frames(npc) end
 
 --- Returns the NPC's framespeed, accounting for edge cases.
----@param npcObject NPC
----@param ID integer?
+---@param npc NPC|integer
 ---@return integer framespeed
-function npcutils.framespeed(npcObject,ID) end
+function npcutils.framespeed(npc) end
 
 --- Returns the NPC's framestyle, accounting for edge cases.
----@param npcObject NPC
----@param ID integer?
+---@param npc NPC|integer
 ---@return integer framestyle
-function npcutils.framestyle(npcObject,ID) end
+function npcutils.framestyle(npc) end
 
 --- Returns the speed values the NPC currently inherits from its layer, if the layer is not paused.
 ---@param npcObject NPC
